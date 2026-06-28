@@ -1,0 +1,101 @@
+\documentclass[12pt, letterpaper]{article}
+
+% Packages
+\usepackage[margin=0.55in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontenc}
+\usepackage{inputenc}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+% Font setup - sans-serif (no serif)
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+% No page number
+\pagestyle{empty}
+% Section formatting - Large, bold, gray, with rule tight underneath
+\titleformat{\section}
+  {\Large\bfseries\color{gray}}
+  {}{0em}{}
+  [\vspace{-1.2em}\textcolor{gray}{\hrule height 0.6pt}\vspace{0.5em}]
+\titlespacing{\section}{0pt}{0.8em}{0.5em}
+% Gray bold clickable link
+\newcommand{\graylink}[2]{\href{#1}{\textcolor{gray}{\textbf{#2}}}}
+% Remove paragraph indent
+\setlength{\parindent}{0pt}
+% Bullet list settings
+\setlist[itemize]{
+  leftmargin=1.5em,
+  itemsep=3pt,
+  parsep=0pt,
+  topsep=2pt,
+  label=$\bullet$
+}
+\begin{document}
+%---------- HEADER ----------
+\begin{minipage}[c]{0.48\textwidth}
+{\huge \textbf{UTKARSH} \textcolor{gray}{\textbf{SINGH}}}\\[3pt]
+{\normalsize \textcolor{gray}{AI Engineer \textbar{} GenAI \textbar{} Full Stack Developer}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\small
+\begin{tabular}{@{}!{\color{gray}\vrule width 0.5pt}@{\hspace{0.6em}}c@{\hspace{0.6em}}l}
+\textcolor{gray}{\faEnvelope} & \href{mailto:utkarshsingh2k6@gmail.com}{utkarshsingh2k6@gmail.com}\\[3pt]
+\textcolor{gray}{\faPhone} & +91-9794056664\\[3pt]
+\textcolor{gray}{\faLinkedin} & \href{https://www.linkedin.com/in/utkarsh-singh-818294246/}{linkedin.com/in/utkarsh-singh}\\[3pt]
+\textcolor{gray}{\faGithub} & \href{https://github.com/utkarsh0p}{github.com/utkarsh0p}\\[3pt]
+\textcolor{gray}{\faGlobe} & \href{https://utkarsh0p.com}{utkarsh0p.com}
+\end{tabular}
+\end{minipage}
+
+\vspace{0.3em}
+
+%---------- SKILLS ----------
+\section{Skills}
+\begin{tabular}{@{}p{3.8cm} p{\dimexpr\textwidth-4cm}}
+\textbf{Languages:}        & C, C++, JavaScript, Python, SQL \\[2pt]
+\textbf{AI \& GenAI:}      & LangChain, LangGraph, RAG, Vector Embeddings, LLM APIs, MCP \\[2pt]
+\textbf{Web \& Backend:}   & HTML, CSS, React.js, Zustand, Node.js, Express.js, FastAPI, MongoDB, Tailwind CSS\\[2pt]
+\textbf{DevOps \& Tools:}  & Docker, GitHub, GitHub Actions, Git, Postman, Vim, Linux \\
+\end{tabular}
+
+%---------- PROJECTS ----------
+\section{Projects}
+\textbf{SiteWhisper:} {\footnotesize \textcolor{gray}{\textbf{Agentic AI Chrome Extension with RAG, Tool Use \& App Integrations}}} \hfill \textcolor{gray}{Feb 2026 -- Present}\\
+\graylink{https://github.com/utkarsh0p/agentic-browser-extension}{GitHub}
+\begin{itemize}
+  \item Built a Chrome extension (Manifest V3) with a LangGraph ReAct agent that autonomously routes to 5+ tools -- page search, summarization, web search, and Composio (500+ app integrations).
+  \item Implemented an in-memory RAG pipeline for the page-search tool with multi-provider embeddings and cosine-similarity top-3 chunk retrieval, reducing LLM context by \textasciitilde85\%.
+  \item Deployed FastAPI backend on a Linux VPS serving 3 AI providers and 8+ models with SSE token streaming.
+\end{itemize}
+
+\vspace{0.2em}
+\textbf{PR Conductor:} {\footnotesize \textcolor{gray}{\textbf{SaaS Automated Code Review Platform for GitHub Pull Requests}}} \hfill \textcolor{gray}{Feb 2026 -- Present}\\
+\graylink{https://github.com/utkarsh0p/PR_Conductor}{GitHub} \textbar{} \graylink{https://frontend.cember.in}{Live} \textbar{} \graylink{https://www.npmjs.com/package/pr-conductor}{npm}
+\begin{itemize}
+  \item Built a multi-user SaaS platform that automates PR code reviews, reducing review turnaround from hours to under 30 seconds with zero manual intervention -- reviews trigger automatically on every opened PR via GitHub Actions.
+  \item Engineered a full OAuth-based onboarding flow (GitHub OAuth + MongoDB) with per-user credential isolation, and published an npm CLI (\texttt{npx pr-conductor}) that sets up the GitHub Actions workflow in one command.
+  \item FastAPI backend parses unified diffs, sends structured prompts (Pydantic + LangChain) to Gemini, and posts up to 5 inline review comments ranked by severity (low/medium/high) directly on the changed lines of the PR.
+\end{itemize}
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\textbf{Full Stack Web Development Trainee} \quad \graylink{https://github.com/utkarsh0p/certificates/blob/master/utkarsh_certificate.jpeg}{View Certificate} \hfill \textcolor{gray}{Jun 2025 -- Jul 2025}\\
+\textit{GRAStech via BBDU Training Program, Lucknow, India}
+\begin{itemize}
+  \item Completed a 6-week intensive MERN stack program, delivering 4 projects -- 3 React.js frontends and 1 full-stack application -- and earned a completion certificate.
+\end{itemize}
+
+%---------- EDUCATION ----------
+\section{Education}
+\textbf{Babu Banarasi Das University} \hfill \textcolor{gray}{2022 -- May 2026}\\[2pt]
+\textbf{Bachelor of Technology in Computer Science and Engineering} \hfill \textcolor{gray}{CGPA: 8.0}\\
+
+\vfill
+
+
+\end{document}
